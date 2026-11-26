@@ -11,12 +11,12 @@ export default class Game
     constructor(board: IBoard)
     {
         // this._board = board;
-        this._boardState = new Map(startingBoardState);
+        this._boardState = new Map();
     }
 
-    //function RestartGame(params: type)
-    // {
-
-    // }
+    RestartGame()
+    {
+        this._boardState = new Map(startingBoardState);
+    }
 
 }

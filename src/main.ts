@@ -1,3 +1,7 @@
 import HtmlTableBoard from "./Boards/HtmlTableBoard.js";
+import DefaultTheme from "./Themes/DefaultTheme.js";
+import startingBoardState from "./Utils/StartingBoardState.js";
 
-let tempBoard: HtmlTableBoard = new HtmlTableBoard(document.getElementById("board-container")!);
+let boardContainer = document.getElementById("board-container")!
+let tempBoard: HtmlTableBoard = new HtmlTableBoard(boardContainer, DefaultTheme);
+tempBoard.RenderState(startingBoardState);

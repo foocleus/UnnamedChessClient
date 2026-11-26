@@ -52,10 +52,29 @@ main {
 }
 
 
+#board tr {
+    height: 12.5%;
+}
+
+#board td {
+    width: 12.5%;
+    height: 12.5%;
+    padding: 0;
+    position: relative;
+}
+
 .white-cell {
     background-color: #f0dab5;
 }
 
 .black-cell {
     background-color: #af8360;
+}
+
+.piece-image {
+    width: 98%;
+    height: 98%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
 }

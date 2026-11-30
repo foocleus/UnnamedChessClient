@@ -4,7 +4,7 @@ import type IBoard from "./IBoard.js"
 
 export default class HtmlTableBoard implements IBoard
 {
-    private _boardElement: HTMLElement;
+    private _boardElement: HTMLDivElement;
     private _theme: ITheme;
     // public get boardElement(): HTMLElement
     // {
@@ -21,7 +21,7 @@ export default class HtmlTableBoard implements IBoard
     {
         this._theme = theme;
 
-        this._boardElement = document.createElement("table");
+        this._boardElement = document.createElement("div");
         this._boardElement.id = "board";
         boardContainer.append(this._boardElement);
 
@@ -61,27 +61,23 @@ export default class HtmlTableBoard implements IBoard
 
         for (let y = 8; y > 0; y--)
         {
-            let boardRow: HTMLElement = document.createElement("tr");
-            boardRow.id = String(y);
-
             for (let x = 0; x < 8; x++)
             {
-                let boardCell: HTMLElement = document.createElement("td");
-                boardCell.id = String.fromCharCode(97 + x) + boardRow.id;
-                // console.log(`${x} + (${y} % 2) % 2 == 0  ${x + (y % 2)}`)
-                boardCell.className = (x + y % 2) % 2 == 0 ? "black-cell" : "white-cell";
+                const boardCell = document.createElement("div");
+                boardCell.className = `cell ${(x + y % 2) % 2 === 1 ? "black-cell" : "white-cell"}`;
 
-                let img: HTMLImageElement = document.createElement("img");
+                boardCell.id = String.fromCharCode(97 + x) + y;
+
+                const img = document.createElement("img");
                 img.className = "piece-image";
 
-                //TODO: Delete this
+                // TODO: Delete this
                 // img.src = "../../static/defaultTheme/bP.svg";
 
                 boardCell.append(img);
-                boardRow.append(boardCell);
-            }
 
-            this._boardElement.append(boardRow);
+                this._boardElement.append(boardCell);
+            }
         }
     }
 }

@@ -28,15 +28,6 @@ main {
     gap: 5%;
 }
 
-#board-container {
-    padding: 3%;
-    width: min(calc(100% - 70px), calc(100vh - 70px));
-    aspect-ratio: 1 / 1;
-    flex-shrink: 0;
-
-    background-color: aliceblue;
-}
-
 #sidebar {
     max-width: 40%;
     min-width: 20%;
@@ -44,23 +35,30 @@ main {
     background-color: gray;
 }
 
+#board-container {
+    padding: 3%;
+    width: min(calc(100% - 70px), calc(100vh - 70px));
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    background-color: aliceblue;
+}
+
 #board {
     height: 100%;
     width: 100%;
-    table-layout: fixed;
-    border-spacing: 0px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
 }
 
-
-#board tr {
-    height: 12.5%;
-}
-
-#board td {
-    width: 12.5%;
-    height: 12.5%;
+.cell {
+    width: 100%;
+    height: 100%;
     padding: 0;
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .white-cell {
@@ -77,4 +75,9 @@ main {
     object-fit: cover;
     display: block;
     margin: 0 auto;
+}
+
+.piece-image:not([src]),
+.piece-image[src=""] {
+    display: none;
 }

@@ -3,5 +3,5 @@ import DefaultTheme from "./Themes/DefaultTheme.js";
 import startingBoardState from "./Utils/StartingBoardState.js";
 
 let boardContainer = document.getElementById("board-container")!
-let tempBoard: HtmlTableBoard = new HtmlTableBoard(boardContainer, DefaultTheme);
-tempBoard.RenderState(startingBoardState);
+let board: HtmlTableBoard = new HtmlTableBoard(boardContainer, DefaultTheme);
+board.RenderState(startingBoardState);

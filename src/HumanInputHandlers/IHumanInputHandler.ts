@@ -1,4 +1,6 @@
 export default interface IHumanInputHandler
 {
-    handleInput(): void;
+    SwitchControls(isInitialTurn: boolean | undefined): void;
+    HandleSelection(ev: Event): void;
+    HandleMove(): void;
 }

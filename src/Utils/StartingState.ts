@@ -1,6 +1,6 @@
 import Piece from "./Piece.js";
 
-const startingBoardState: Map<string, Piece> = new Map([
+const boardState: Map<string, Piece> = new Map([
     ['a1', Piece.WhiteRook],
     ['a2', Piece.WhitePawn],
     ['a3', Piece.None],
@@ -74,4 +74,58 @@ const startingBoardState: Map<string, Piece> = new Map([
     ['h8', Piece.BlackRook],
 ]);
 
-export default startingBoardState;
+const whitePieces: Map<string, Piece> = new Map([
+    ['a1', Piece.WhiteRook],
+    ['a2', Piece.WhitePawn],
+
+    ['b1', Piece.WhiteKnight],
+    ['b2', Piece.WhitePawn],
+
+    ['c1', Piece.WhiteBishop],
+    ['c2', Piece.WhitePawn],
+
+    ['d1', Piece.WhiteQueen],
+    ['d2', Piece.WhitePawn],
+
+    ['e1', Piece.WhiteKing],
+    ['e2', Piece.WhitePawn],
+
+    ['f1', Piece.WhiteBishop],
+    ['f2', Piece.WhitePawn],
+
+    ['g1', Piece.WhiteKnight],
+    ['g2', Piece.WhitePawn],
+
+    ['h1', Piece.WhiteRook],
+    ['h2', Piece.WhitePawn],
+]);
+
+const blackPieces: Map<string, Piece> = new Map([
+    ['a7', Piece.BlackPawn],
+    ['a8', Piece.BlackRook],
+
+    ['b7', Piece.BlackPawn],
+    ['b8', Piece.BlackKnight],
+
+    ['c7', Piece.BlackPawn],
+    ['c8', Piece.BlackBishop],
+
+    ['d7', Piece.BlackPawn],
+    ['d8', Piece.BlackQueen],
+
+    ['e7', Piece.BlackPawn],
+    ['e8', Piece.BlackKing],
+
+    ['f7', Piece.BlackPawn],
+    ['f8', Piece.BlackBishop],
+
+    ['g7', Piece.BlackPawn],
+    ['g8', Piece.BlackKnight],
+
+    ['h7', Piece.BlackPawn],
+    ['h8', Piece.BlackRook],
+]);
+
+// type StartingStates = [boardState: Map<string, Piece>, whitePieces: Map<string, Piece>, blackPieces: Map<string, Piece>]
+
+export default { boardState, whitePieces, blackPieces };

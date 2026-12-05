@@ -1,22 +1,11 @@
-import type IBoard from "./Boards/IBoard.js";
-import Piece from './Utils/Piece.js'
-import startingBoardState from "./Utils/StartingBoardState.js"
+import type Core from "./Core";
+import type IHumanInputHandler from "./HumanInputHandlers/IHumanInputHandler";
 
-export default class Game 
+export default class Game
 {
-
-    private _boardState: Map<string, Piece>;
-    // private _board: IBoard;
-
-    constructor(board: IBoard)
+    constructor(public inputHandler1: IHumanInputHandler, public inputHandler2?: IHumanInputHandler)
     {
-        // this._board = board;
-        this._boardState = new Map(startingBoardState);
-        this.RestartGame();
-    }
 
-    RestartGame()
-    {
     }
-
 }
+

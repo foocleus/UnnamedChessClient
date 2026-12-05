@@ -12,6 +12,7 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
     private boardRenderer: GridTableBoardRenderer;
     //TODO: Array of img to unsubscribe when switching controls
     private playerPieces: Map<string, Piece>;
+    private lastSelected: string = "";
 
     constructor(isWhite: boolean, game: Core, boardRenderer_: GridTableBoardRenderer)
     {
@@ -20,16 +21,12 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
         this.currentGame = game;
         this.boardRenderer = boardRenderer_;
         this.playerPieces = isWhite ? this.currentGame.WhitePieces : this.currentGame.BlackPieces;
-        this.SwitchControls(true);
-
-        console.log(this.boardRenderer)
-
-        setTimeout(() => { console.log(this.boardRenderer) }, 5000);
+        this.SetControls(isWhite);
     }
 
-    SwitchControls(isInitialTurn: boolean | undefined): void
+    private SetControls(enable: boolean): void
     {
-        if (this.isPlayerTurn)
+        if (!enable)
         {
             this.playerPieces.forEach((v, k) =>
             {
@@ -46,14 +43,35 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
                 cellImg.addEventListener("click", this.HandleSelection.bind(this));
             });
         }
+    }
 
-        if (isInitialTurn != true) this.isPlayerTurn = !this.isPlayerTurn;
+    SwitchControls()
+    {
+        if (this.isPlayerTurn)
+        {
+            this.SetControls(false);
+        }
+        else
+        {
+            this.SetControls(true);
+        }
+
+        this.isPlayerTurn = !this.isPlayerTurn;
     }
 
     HandleSelection(ev: Event): void
     {
-        console.log(this.boardRenderer)
-        this.boardRenderer.ShowValidMovesFor((ev.currentTarget as HTMLElement).parentElement!.id);
+        let selectedCell = (ev.currentTarget as HTMLElement).parentElement!;
+
+        if (this.lastSelected == selectedCell.id)
+        {
+            this.boardRenderer.UnhighlightCells();
+            this.lastSelected = "";
+            return;
+        }
+
+        this.boardRenderer.ShowValidMovesFor(selectedCell.id);
+        this.lastSelected = selectedCell.id;
     }
 
     HandleMove(): void

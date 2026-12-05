@@ -107,4 +107,26 @@ export default class GridTableBoardRenderer implements IBoardRenderer
             }
         });
     }
+
+    UnhighlightCells(cells?: string[]): void
+    {
+        if (cells === undefined)
+        {
+            const cells = document.querySelectorAll(".cell");
+            cells.forEach(cell =>
+            {
+                cell.classList.remove("highlighted");
+            });
+            return;
+        }
+
+        cells!.forEach(cellId =>
+        {
+            const cell = document.getElementById(cellId);
+            if (cell)
+            {
+                cell.classList.remove("highlighted");
+            }
+        });
+    }
 }

@@ -85,16 +85,17 @@ export default class GridTableBoardRenderer implements IBoardRenderer
         }
     }
 
-    ShowValidMovesFor(cell: string): void
-    {
-        this.highlightedCells.forEach(cellId =>
-        {
-            document.getElementById(cellId)?.classList.remove("highlighted");
-        });
+    // ShowValidMovesFor(cell: string): string[]
+    // {
+    //     this.highlightedCells.forEach(cellId =>
+    //     {
+    //         document.getElementById(cellId)?.classList.remove("highlighted");
+    //     });
 
-        const validMoves = this.core.GetValidMovesFor(cell);
-        this.HighlightCells(validMoves);
-    }
+    //     const validMoves: string[] = this.core.GetValidMovesFor(cell);
+    //     this.HighlightCells(validMoves);
+    //     return validMoves;
+    // }
 
     HighlightCells(cells: string[]): void
     {
@@ -108,19 +109,19 @@ export default class GridTableBoardRenderer implements IBoardRenderer
         });
     }
 
-    UnhighlightCells(cells?: string[]): void
+    UnhighlightCells(cells: string[]): void
     {
-        if (cells === undefined)
-        {
-            const cells = document.querySelectorAll(".cell");
-            cells.forEach(cell =>
-            {
-                cell.classList.remove("highlighted");
-            });
-            return;
-        }
+        // if (cells === undefined)
+        // {
+        //     const cells = document.querySelectorAll(".cell");
+        //     cells.forEach(cell =>
+        //     {
+        //         cell.classList.remove("highlighted");
+        //     });
+        //     return;
+        // }
 
-        cells!.forEach(cellId =>
+        cells.forEach(cellId =>
         {
             const cell = document.getElementById(cellId);
             if (cell)

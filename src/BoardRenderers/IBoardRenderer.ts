@@ -4,6 +4,7 @@ export default interface IBoardRenderer
 {
     BuildBoard(): void;
     RenderState(boardState: Map<string, Piece>): void;
-    ShowValidMovesFor(cell: string): void;
+    // ShowValidMovesFor(cell: string): void;
     HighlightCells(cells: string[]): void;
+    UnhighlightCells(cells: string[]): void;
 }

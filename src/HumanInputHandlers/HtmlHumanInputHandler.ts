@@ -8,74 +8,93 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
 {
     private isWhite: boolean;
     private isPlayerTurn: boolean;
-    private currentGame: Core;
+    private core: Core;
     private boardRenderer: GridTableBoardRenderer;
-    //TODO: Array of img to unsubscribe when switching controls
     private playerPieces: Map<string, Piece>;
+    private highlightedCells: string[] = [];
     private lastSelected: string = "";
 
-    constructor(isWhite: boolean, game: Core, boardRenderer_: GridTableBoardRenderer)
+    constructor(isWhite: boolean, core: Core, boardRenderer: GridTableBoardRenderer)
     {
         this.isWhite = isWhite;
         this.isPlayerTurn = isWhite;
-        this.currentGame = game;
-        this.boardRenderer = boardRenderer_;
-        this.playerPieces = isWhite ? this.currentGame.WhitePieces : this.currentGame.BlackPieces;
+        this.core = core;
+        this.boardRenderer = boardRenderer;
+        this.playerPieces = isWhite ? this.core.WhitePieces : this.core.BlackPieces;
         this.SetControls(isWhite);
+    }
+
+
+    private setListenerForCells(cells: string[], add: boolean, handler: EventListener)
+    {
+        cells.forEach((cellId) =>
+        {
+            let cell = document.getElementById(cellId)!;
+
+            if (add)
+                cell.addEventListener("click", handler);
+            else
+                cell.removeEventListener("click", handler);
+        });
     }
 
     private SetControls(enable: boolean): void
     {
         if (!enable)
         {
-            this.playerPieces.forEach((v, k) =>
-            {
-                let cellImg: HTMLImageElement = document.querySelector(`#${k} > .piece-image`)!;
-                cellImg.removeEventListener("click", this.HandleSelection);
-            });
+            this.setListenerForCells(Array.from(this.playerPieces.keys()), false, this.HandleSelection)
         }
         else
         {
-            this.playerPieces = this.isWhite ? this.currentGame.WhitePieces : this.currentGame.BlackPieces;
-            this.playerPieces.forEach((v, k) =>
-            {
-                let cellImg: HTMLImageElement = document.querySelector(`#${k} > .piece-image`)!;
-                cellImg.addEventListener("click", this.HandleSelection.bind(this));
-            });
+            this.playerPieces = this.isWhite ? this.core.WhitePieces : this.core.BlackPieces;
+            this.setListenerForCells(Array.from(this.playerPieces.keys()), true, this.HandleSelection);
         }
     }
+
 
     SwitchControls()
     {
         if (this.isPlayerTurn)
-        {
             this.SetControls(false);
-        }
         else
-        {
             this.SetControls(true);
-        }
 
         this.isPlayerTurn = !this.isPlayerTurn;
     }
 
-    HandleSelection(ev: Event): void
+    HandleSelection = (ev: Event): void =>
     {
-        let selectedCell = (ev.currentTarget as HTMLElement).parentElement!;
+        let selectedCell = (ev.currentTarget as HTMLElement)!;
 
         if (this.lastSelected == selectedCell.id)
         {
-            this.boardRenderer.UnhighlightCells();
+            this.boardRenderer.UnhighlightCells(this.highlightedCells);
+            this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
+
             this.lastSelected = "";
+
             return;
         }
 
-        this.boardRenderer.ShowValidMovesFor(selectedCell.id);
+        this.highlightedCells = this.core.GetValidMovesFor(selectedCell.id)
+        this.setListenerForCells(this.highlightedCells, true, this.HandleMove);
+        this.boardRenderer.HighlightCells(this.highlightedCells);
+
         this.lastSelected = selectedCell.id;
     }
 
-    HandleMove(): void
+    HandleMove = (): void =>
     {
+        this.boardRenderer.UnhighlightCells(this.highlightedCells);
+
+        this.highlightedCells.forEach((cellId) =>
+        {
+            let cell = document.getElementById(cellId)!;
+            cell.removeEventListener("click", this.HandleMove);
+        });
+
+        // this.SwitchControls();
+
         throw new Error("Method not implemented.");
     }
 }

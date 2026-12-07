@@ -6,7 +6,7 @@ import HtmlHumanInputHandler from "./HumanInputHandlers/HtmlHumanInputHandler.js
 import startingStates from "./Utils/StartingState.js";
 
 const boardContainer = document.getElementById("board-container")!
-const onDeviceBtn = document.getElementById("on-device-btn")!
+const onDeviceBtn = document.getElementById("pass-play-btn")!
 
 let core: Core = new Core();
 let board: GridTableBoardRenderer = new GridTableBoardRenderer(core, boardContainer, DefaultTheme);

@@ -87,14 +87,16 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
     {
         this.boardRenderer.UnhighlightCells(this.highlightedCells);
 
-        this.highlightedCells.forEach((cellId) =>
-        {
-            let cell = document.getElementById(cellId)!;
-            cell.removeEventListener("click", this.HandleMove);
-        });
-
+        this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
+        this.core.MakeMove();
         // this.SwitchControls();
 
         throw new Error("Method not implemented.");
+    }
+
+    Dispose()
+    {
+        this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
+        this.setListenerForCells(Array.from(this.playerPieces.keys()), false, this.HandleSelection);
     }
 }

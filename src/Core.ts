@@ -37,6 +37,10 @@ export default class Core
     {
     }
 
+    MakeMove()
+    {
+
+    }
 
     GetValidMovesFor(cell: string): string[]
     {

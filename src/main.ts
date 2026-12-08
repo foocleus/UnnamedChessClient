@@ -4,17 +4,19 @@ import DefaultTheme from "./Themes/DefaultTheme.js";
 // import Game from "./Game.js";
 import HtmlHumanInputHandler from "./HumanInputHandlers/HtmlHumanInputHandler.js";
 import startingStates from "./Utils/StartingState.js";
+import Game from "./Game.js";
 
 const boardContainer = document.getElementById("board-container")!
 const onDeviceBtn = document.getElementById("pass-play-btn")!
 
 let core: Core = new Core();
 let board: GridTableBoardRenderer = new GridTableBoardRenderer(core, boardContainer, DefaultTheme);
+let currentGame: Game;
 // let game: Game;
 board.RenderState(startingStates.boardState);
 
 onDeviceBtn.addEventListener('click', () =>
 {
-    var plr1 = new HtmlHumanInputHandler(true, core, board);
-    var plr2 = new HtmlHumanInputHandler(false, core, board);
+    currentGame?.Dispose();
+    currentGame = new Game(false, core, board);
 });

@@ -2,26 +2,34 @@ import type { HtmlAttributes } from "csstype";
 import type Core from "../Core";
 import type IHumanInputHandler from "./IHumanInputHandler";
 import type GridTableBoardRenderer from "../BoardRenderers/GridTableBoardRenderer";
-import type Piece from "../Utils/Piece";
+import Piece from "../Utils/Piece.js";
+import GameEvent from "../Utils/Event.js";
 
 export default class HtmlHumanInputHandler implements IHumanInputHandler
 {
+    readonly MoveMade = new GameEvent<string>();
+
     private isWhite: boolean;
-    private isPlayerTurn: boolean;
     private core: Core;
     private boardRenderer: GridTableBoardRenderer;
     private playerPieces: Map<string, Piece>;
+    private selectableCells: string[] = [];
     private highlightedCells: string[] = [];
     private lastSelected: string = "";
 
     constructor(isWhite: boolean, core: Core, boardRenderer: GridTableBoardRenderer)
     {
         this.isWhite = isWhite;
-        this.isPlayerTurn = isWhite;
         this.core = core;
         this.boardRenderer = boardRenderer;
         this.playerPieces = isWhite ? this.core.WhitePieces : this.core.BlackPieces;
-        this.SetControls(isWhite);
+        this.SetControls(this.isPlayerTurn);
+    }
+
+    // Whose turn it is is owned by Core.
+    private get isPlayerTurn(): boolean
+    {
+        return this.core.IsWhiteTurn === this.isWhite;
     }
 
 
@@ -40,41 +48,41 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
 
     private SetControls(enable: boolean): void
     {
-        if (!enable)
-        {
-            this.setListenerForCells(Array.from(this.playerPieces.keys()), false, this.HandleSelection)
-        }
-        else
+        this.setListenerForCells(this.selectableCells, false, this.HandleSelection);
+        this.selectableCells = [];
+
+        if (enable)
         {
             this.playerPieces = this.isWhite ? this.core.WhitePieces : this.core.BlackPieces;
-            this.setListenerForCells(Array.from(this.playerPieces.keys()), true, this.HandleSelection);
+            this.selectableCells = Array.from(this.playerPieces.keys());
+            this.setListenerForCells(this.selectableCells, true, this.HandleSelection);
         }
+    }
+
+    private clearSelection(): void
+    {
+        this.boardRenderer.UnhighlightCells(this.highlightedCells);
+        this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
+
+        this.highlightedCells = [];
+        this.lastSelected = "";
     }
 
 
     SwitchControls()
     {
-        if (this.isPlayerTurn)
-            this.SetControls(false);
-        else
-            this.SetControls(true);
-
-        this.isPlayerTurn = !this.isPlayerTurn;
+        this.SetControls(this.isPlayerTurn);
     }
 
     HandleSelection = (ev: Event): void =>
     {
         let selectedCell = (ev.currentTarget as HTMLElement)!;
+        const isSameCell = this.lastSelected == selectedCell.id;
 
-        if (this.lastSelected == selectedCell.id)
-        {
-            this.boardRenderer.UnhighlightCells(this.highlightedCells);
-            this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
+        this.clearSelection();
 
-            this.lastSelected = "";
-
+        if (isSameCell)
             return;
-        }
 
         this.highlightedCells = this.core.GetValidMovesFor(selectedCell.id)
         this.setListenerForCells(this.highlightedCells, true, this.HandleMove);
@@ -83,20 +91,29 @@ export default class HtmlHumanInputHandler implements IHumanInputHandler
         this.lastSelected = selectedCell.id;
     }
 
-    HandleMove = (): void =>
+    HandleMove = (ev: Event): void =>
     {
-        this.boardRenderer.UnhighlightCells(this.highlightedCells);
+        const from = this.lastSelected;
+        const to = (ev.currentTarget as HTMLElement).id;
 
-        this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
-        this.core.MakeMove();
-        // this.SwitchControls();
+        this.clearSelection();
 
-        throw new Error("Method not implemented.");
+        // Promotion always defaults to a queen.
+        const piece = this.core.Board.get(from);
+        const isPromotion = (piece === Piece.WhitePawn && to.endsWith("8"))
+            || (piece === Piece.BlackPawn && to.endsWith("1"));
+        const uci = from + to + (isPromotion ? "q" : "");
+
+        if (!this.core.MakeMove(uci))
+            return;
+
+        this.boardRenderer.RenderState(this.core.Board);
+        this.MoveMade.Invoke(uci);
     }
 
     Dispose()
     {
-        this.setListenerForCells(this.highlightedCells, false, this.HandleMove);
-        this.setListenerForCells(Array.from(this.playerPieces.keys()), false, this.HandleSelection);
+        this.clearSelection();
+        this.SetControls(false);
     }
 }

@@ -15,7 +15,7 @@
 
     --square-light: #f0d9b5;
     --square-dark: #b58863;
-    --square-selected: rgba(255, 255, 255, 0.4);
+    --square-selected: rgba(0, 255, 0, 0.2);
 
     --radius: 3px;
     --header-h: 52px;

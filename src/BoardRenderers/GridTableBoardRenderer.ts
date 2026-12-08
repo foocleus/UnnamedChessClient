@@ -54,7 +54,7 @@ export default class GridTableBoardRenderer implements IBoardRenderer
                 case Piece.BlackQueen: cellImg.src = this.theme.piecesDirectory + "bQ.svg"; break;
                 case Piece.BlackKing: cellImg.src = this.theme.piecesDirectory + "bK.svg"; break;
 
-                // case default:
+                case Piece.None: cellImg.removeAttribute("src"); break;
             }
         });
     }

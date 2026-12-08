@@ -9,11 +9,13 @@ export default class Game
 
     private inputHandler1: IHumanInputHandler;
     private inputHandler2: IHumanInputHandler | undefined;
+    private core: Core;
     private turnCount: number = 0;
-    private isWhiteTurn: boolean = true;
 
     constructor(vsComputer: boolean, core: Core, board: GridTableBoardRenderer)
     {
+        this.core = core;
+
         //TODO: Decouple from HtmlHumanInputHandler and GridTableBoardRenderer
         const player1Side: boolean = Boolean(Math.round(Math.random()));
         this.inputHandler1 = new HtmlHumanInputHandler(player1Side, core, board);
@@ -26,14 +28,17 @@ export default class Game
         {
             //TODO: Rewrite to be compatible with vsComputer
         }
+
+        this.inputHandler1.MoveMade.Subscribe(this.endTurn);
+        this.inputHandler2?.MoveMade.Subscribe(this.endTurn);
     }
 
     get TurnCount() { return this.turnCount }
-    get IsWhiteTurn() { return this.isWhiteTurn }
+    get IsWhiteTurn() { return this.core.IsWhiteTurn }
 
+    // Runs after a player's move succeeded: Core has already passed the turn.
     endTurn = (): void =>
     {
-        this.isWhiteTurn = !this.isWhiteTurn;
         this.inputHandler1.SwitchControls();
         this.inputHandler2?.SwitchControls();
         this.turnCount++;
@@ -41,6 +46,8 @@ export default class Game
 
     Dispose()
     {
+        this.inputHandler1.MoveMade.Unsubscribe(this.endTurn);
+        this.inputHandler2?.MoveMade.Unsubscribe(this.endTurn);
         this.inputHandler1.Dispose();
         this.inputHandler2?.Dispose();
     }

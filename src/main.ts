@@ -1,7 +1,6 @@
 import GridTableBoardRenderer from "./BoardRenderers/GridTableBoardRenderer.js";
 import Core from "./Core.js";
 import DefaultTheme from "./Themes/DefaultTheme.js";
-// import Game from "./Game.js";
 import HtmlHumanInputHandler from "./HumanInputHandlers/HtmlHumanInputHandler.js";
 import startingStates from "./Utils/StartingState.js";
 import Game from "./Game.js";
@@ -18,5 +17,7 @@ board.RenderState(startingStates.boardState);
 onDeviceBtn.addEventListener('click', () =>
 {
     currentGame?.Dispose();
+    core.ResetBoard();
+    board.RenderState(core.Board);
     currentGame = new Game(false, core, board);
 });

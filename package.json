@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "csstype": "^3.2.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }
